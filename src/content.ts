@@ -30,7 +30,7 @@ export const CONTACT_LINKS = [
     {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/henri-huuskonen-34850853/",
-        handle: "in/henri-huuskonen-34850853",
+        handle: "in/henri-huuskonen",
     },
     {
         label: "GitHub",
