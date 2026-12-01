@@ -1,5 +1,6 @@
 import React from 'react'
 import Document, {Html, Head, Main, NextScript, DocumentContext} from 'next/document'
+import {META_DESCRIPTION} from '@/content'
 
 class MyDocument extends Document {
     static async getInitialProps(ctx: DocumentContext) {
@@ -13,10 +14,10 @@ class MyDocument extends Document {
     render() {
         return (
             <Html lang="en">
-                <Head title="Henri Huuskonen - Software Engineer">
+                <Head>
                     <meta
                         name="description"
-                        content="Experienced Senior Software Engineer from Helsinki, Finland adept at optimizing business operations with React, NodeJS, Python."
+                        content={META_DESCRIPTION}
                     />
                     <link rel="shortcut icon" href="favicon.ico"/>
                     <link rel="preconnect" href="https://fonts.googleapis.com"/>

@@ -1,36 +1,36 @@
-export const TEXT_SECTION_TINKERER = [
-    `I've always been fascinated by how things work — websites, electronics, all of it. Fixing mobile devices in my spare time during school turned into a job as a mobile technician.`,
-    `From there I joined a start-up in a factory-like setting full of automation opportunities. I built software tools that cut human error and boosted throughput — which earned me a spot on the engineering team. The rest is history.`,
-    `Outside of work I still like making things with my hands: small IoT projects, and slowly restoring an old sailboat.`,
-]
 export const TEXT_SECTION_SOFTWARE_DEVELOPER = [
-    `Senior Software Engineer with a knack for optimizing business operations through efficient software. Over 5+ years I've built a bit of everything — customer-facing products, third-party integrations, and internal tooling — across the full stack.`,
-    `I work across a broad stack — React, Node.js, TypeScript, and Python — and enjoy untangling complex problems, shaping user experiences with data and A/B testing rather than guesswork.`,
-    `A background in small-electronics repair and customer service keeps me hands-on and practical about the software I build.`,
+    `I've spent over seven years on product teams. I got into software by automating manual work on a startup's operations floor, and I've built close to the business ever since.`,
+    `I've shipped customer-facing flows used across more than a dozen European markets, integrations with logistics providers, customer portals and the internal tools operations teams run on, across the full stack.`,
+    `I mostly work with TypeScript, React, Node.js and Python, and I'd rather settle product questions with data and A/B tests than with guesswork.`,
 ]
-export const META_DESCRIPTION = `Experienced Senior Software Engineer from Helsinki, Finland adept at optimizing business operations with React, NodeJS, Python.`
+export const TEXT_SECTION_SIDE_PROJECT = [
+    `Alongside my day job I build products of my own, where I'm responsible for all of it: the business side, like pricing, partnerships, marketing and launches, as well as design and implementation.`,
+    `Owning the whole thing, not just the code, keeps me product-minded at work too.`,
+]
 
 export const NAME = `Henri Huuskonen`
 export const ROLE = `Senior Software Engineer`
 export const LOCATION = `Helsinki, Finland`
+export const PAGE_TITLE = `${NAME} - ${ROLE}`
+export const META_DESCRIPTION = `${ROLE} in ${LOCATION} with over seven years on product teams and own products built end to end. TypeScript, React, Node.js and Python.`
 
 export const SKILLS = [
     "typescript",
     "react",
+    "react-native",
     "next.js",
     "node.js",
     "python",
     "a/b-testing",
     "integrations",
     "automation",
-    "iot",
 ]
 
 export const CONTACT_LINKS = [
     {
         label: "LinkedIn",
-        href: "https://www.linkedin.com/in/henri-huuskonen-34850853/details/experience/",
-        handle: "in/henri-huuskonen",
+        href: "https://www.linkedin.com/in/henri-huuskonen-34850853/",
+        handle: "in/henri-huuskonen-34850853",
     },
     {
         label: "GitHub",

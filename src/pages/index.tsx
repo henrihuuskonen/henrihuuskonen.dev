@@ -6,10 +6,11 @@ import {
     CONTACT_LINKS,
     LOCATION,
     NAME,
+    PAGE_TITLE,
     ROLE,
     SKILLS,
     TEXT_SECTION_SOFTWARE_DEVELOPER,
-    TEXT_SECTION_TINKERER,
+    TEXT_SECTION_SIDE_PROJECT,
 } from "@/content"
 
 // The terminal reveals content behind interaction, which crawlers and screen
@@ -28,9 +29,9 @@ const SeoContent = () => (
             <p key={`about-${i}`}>{para}</p>
         ))}
 
-        <h2>Tinkering</h2>
-        {TEXT_SECTION_TINKERER.map((para, i) => (
-            <p key={`tinkerer-${i}`}>{para}</p>
+        <h2>Side projects</h2>
+        {TEXT_SECTION_SIDE_PROJECT.map((para, i) => (
+            <p key={`side-project-${i}`}>{para}</p>
         ))}
 
         <h2>Skills</h2>
@@ -57,7 +58,7 @@ const Home = () => {
     return (
         <>
             <Head>
-                <title>Henri Huuskonen - Software Engineer</title>
+                <title>{PAGE_TITLE}</title>
             </Head>
 
             {/* Reveal the SEO/a11y content for visitors without JavaScript. */}

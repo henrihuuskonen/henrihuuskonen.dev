@@ -26,7 +26,7 @@ async function revealAll(page: Page) {
 
 test('has the right title', async ({page}) => {
     await page.goto(BASE_URL)
-    await expect(page).toHaveTitle(/Henri Huuskonen - Software Engineer/)
+    await expect(page).toHaveTitle(/Henri Huuskonen - Senior Software Engineer/)
 })
 
 test('serves crawlable content without interaction', async ({page}) => {
@@ -35,7 +35,7 @@ test('serves crawlable content without interaction', async ({page}) => {
     // A single h1 with name + role, plus bio, skills and links all present in
     // the DOM before any interaction (for search engines and screen readers).
     await expect(page.getByRole('heading', {level: 1})).toContainText('Henri Huuskonen')
-    await expect(block.getByText(/knack for optimizing business operations/)).toBeAttached()
+    await expect(block.getByText(/integrations with logistics providers/)).toBeAttached()
     await expect(block.getByText('typescript', {exact: true})).toBeAttached()
     await expect(block.getByRole('link', {name: /GitHub/})).toHaveAttribute(
         'href',
