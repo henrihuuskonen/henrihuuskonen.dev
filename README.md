@@ -9,8 +9,8 @@ My personal website / linktree
 <br/>
 <br/>
 <a href="https://www.henrihuuskonen.dev/">Visit the site</a>  -
-<a href="https://github.com/henrihuuskonen/henrihuuskonen/issues/new?labels=bug&template=bug-report---.md">Report Bug</a> -
-<a href="https://github.com/henrihuuskonen/henrihuuskonen/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
+<a href="https://github.com/henrihuuskonen/henrihuuskonen.dev/issues/new?labels=bug&template=bug-report---.md">Report Bug</a> -
+<a href="https://github.com/henrihuuskonen/henrihuuskonen.dev/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
 </p>
 </div>
 
@@ -44,7 +44,7 @@ Follow these steps to get the app running for you locally:
 
 1. Clone the repo
    ```sh
-   git clone https://github.com/henrihuuskonen/henrihuuskonen
+   git clone https://github.com/henrihuuskonen/henrihuuskonen.dev
    ```
 2. Install dependencies
    ```sh
@@ -71,7 +71,7 @@ npx playwright install
 npm run test
 ```
 
-The frontend is "protected" with visual regression testing, which are run in CI under [playwright-tests step](https://github.com/henrihuuskonen/henrihuuskonen.dev/blob/main/.github/workflows/ci.yaml#L21).
+The frontend is "protected" with visual regression testing, which are run in CI under [playwright-tests step](https://github.com/henrihuuskonen/henrihuuskonen.dev/blob/main/.github/workflows/ci.yaml).
 
 If the job fails on the visual regression test, updated snapshots are saved under the jobs artifacts for easy updating.
 

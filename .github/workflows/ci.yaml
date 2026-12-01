@@ -14,9 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.tool-versions'
           cache: 'npm'
@@ -28,16 +28,16 @@ jobs:
     needs:
       - lint
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.tool-versions'
           cache: 'npm'
 
       - name: Cache Node Modules
         id: cache-node-modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
@@ -50,7 +50,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Next.js cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           # See here for caching with `yarn` https://github.com/actions/cache/blob/main/examples.md#node---yarn or you can leverage caching with actions/setup-node https://github.com/actions/setup-node
           path: |
@@ -70,7 +70,7 @@ jobs:
         run: npm run test:ci
 
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure() && steps.run-tests.conclusion == 'failure'
         with:
           name: playwright-report
@@ -83,7 +83,7 @@ jobs:
         run: npm run test:update-snapshots
 
       - name: Upload updated Playwright screenshots
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure() && steps.run-tests-update.conclusion == 'success'
         with:
           name: playwright-screenshots-updated
@@ -97,23 +97,25 @@ jobs:
       - playwright-tests
       - lint
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/github-script@v7
-        id: get_pr_data
+      - uses: actions/github-script@v9
+        id: pr
         with:
+          result-encoding: string
           script: |
-            return (
-              await github.rest.repos.listPullRequestsAssociatedWithCommit({
-                commit_sha: context.sha,
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-              })
-            ).data[0];
-      - name: Pull Request data
-        id: pr_data
-        run: echo "{pull_request_number}=${{ fromJson(steps.get_pr_data.outputs.result).number }}" >> $GITHUB_OUTPUT
-      - name: Approve and Merge PR
+            const {data} = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+              commit_sha: context.sha,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+            })
+            const pr = data.find(p => p.state === 'open')
+            return pr ? String(pr.number) : ''
+      # lint and playwright-tests already passed: this job `needs` both.
+      - name: Approve and merge PR
+        if: steps.pr.outputs.result != ''
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr.outputs.result }}
         run: |
-          bash .github/approve-and-merge.sh ${{ steps.pr_data.outputs.pull_request_number }}
+          gh pr review "$PR_NUMBER" --approve || echo "Could not approve; merging anyway"
+          gh pr merge "$PR_NUMBER" --squash
