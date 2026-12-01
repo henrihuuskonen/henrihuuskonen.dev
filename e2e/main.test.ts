@@ -10,13 +10,18 @@ const seo = (page: Page) =>
     page.getByRole('region', {name: /Henri Huuskonen, Senior/})
 
 // Click through the gated intro until the contact links are on screen.
+// Enter is only pressed while the gate hint shows: once the intro finishes,
+// Enter goes to the shell input and would run an empty command.
 async function revealAll(page: Page) {
-    const link = terminal(page).getByRole('link', {name: /LinkedIn/})
-    for (let i = 0; i < 20 && !(await link.isVisible()); i++) {
-        await page.keyboard.press('Enter')
-        await page.waitForTimeout(500)
+    const t = terminal(page)
+    const link = t.getByRole('link', {name: /LinkedIn/})
+    const gate = t.getByText('press enter or click to continue')
+    for (let i = 0; i < 40 && !(await link.isVisible()); i++) {
+        if (await gate.isVisible()) await page.keyboard.press('Enter')
+        await page.waitForTimeout(250)
     }
     await link.waitFor()
+    await page.getByRole('textbox', {name: 'Terminal command input'}).waitFor()
 }
 
 test('has the right title', async ({page}) => {

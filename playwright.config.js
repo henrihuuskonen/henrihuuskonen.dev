@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// PORT lets tests run while something else holds 3000.
+const PORT = process.env.PORT || 3000
+process.env.BASE_URL ||= `http://localhost:${PORT}`
+
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -11,7 +15,7 @@ import { defineConfig, devices } from '@playwright/test'
  */
 export default defineConfig({
     testDir: './e2e',
-    snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{projectName}/{arg}{ext}',
+    snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{platform}/{projectName}/{arg}{ext}',
     /* Run tests in files in parallel */
     fullyParallel: true,
     /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -51,8 +55,8 @@ export default defineConfig({
     ],
 
     webServer: {
-        command: process.env.GITHUB_ACTIONS ? 'npm run start' : 'npm run dev',
-        url: 'http://127.0.0.1:3000',
+        command: `${process.env.GITHUB_ACTIONS ? 'npm run start' : 'npm run dev'} -- -p ${PORT}`,
+        url: `http://127.0.0.1:${PORT}`,
         /*
         If true, it will re-use an existing server on the port or url when available.
         If no server is running on that port or url, it will run the command to start a new server.
