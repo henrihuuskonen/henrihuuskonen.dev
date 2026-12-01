@@ -7,7 +7,7 @@ import {
     ROLE,
     SKILLS,
     TEXT_SECTION_SOFTWARE_DEVELOPER,
-    TEXT_SECTION_TINKERER,
+    TEXT_SECTION_SIDE_PROJECT,
 } from "@/content"
 
 const PROMPT = "henri@huuskonen:~$"
@@ -39,9 +39,9 @@ const aboutOutput = (
     </div>
 )
 
-const tinkererOutput = (
+const sideProjectOutput = (
     <div className={styles.prose}>
-        {TEXT_SECTION_TINKERER.map((para, i) => (
+        {TEXT_SECTION_SIDE_PROJECT.map((para, i) => (
             <p key={i} className={styles.bodyText}>
                 {para}
             </p>
@@ -82,7 +82,7 @@ const contactOutput = (
 const STEPS: Step[] = [
     {command: "whoami", output: whoamiOutput},
     {command: "cat about.md", output: aboutOutput},
-    {command: "cat tinkerer.md", output: tinkererOutput},
+    {command: "cat side-projects.md", output: sideProjectOutput},
     {command: "ls ~/skills", output: skillsOutput},
     {command: "./contact.sh", output: contactOutput},
 ]
@@ -91,7 +91,7 @@ const STEPS: Step[] = [
 const HELP: [string, string][] = [
     ["whoami", "name, role, location"],
     ["about", "a short bio"],
-    ["tinkerer", "the tinkering story"],
+    ["projects", "products I build on my own"],
     ["skills", "tech I work with"],
     ["contact", "how to reach me"],
     ["clear", "clear the screen"],
@@ -121,8 +121,8 @@ const runCommand = (raw: string): ReactNode => {
             return whoamiOutput
         case "about":
             return aboutOutput
-        case "tinkerer":
-            return tinkererOutput
+        case "projects":
+            return sideProjectOutput
         case "skills":
         case "ls":
             return skillsOutput
@@ -131,7 +131,7 @@ const runCommand = (raw: string): ReactNode => {
         case "cat": {
             const file = args[0] || ""
             if (file.includes("about")) return aboutOutput
-            if (file.includes("tinker")) return tinkererOutput
+            if (file.includes("project")) return sideProjectOutput
             return (
                 <span className={styles.error}>
                     cat: {file || "usage: cat <file>"}: No such file or directory

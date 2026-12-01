@@ -4,7 +4,7 @@ import {ThemeProvider as NextThemesProvider} from 'next-themes'
 import {Analytics} from '@vercel/analytics/react'
 import React from "react"
 import {SpeedInsights} from "@vercel/speed-insights/next"
-import {META_DESCRIPTION} from "@/content"
+import {META_DESCRIPTION, PAGE_TITLE} from "@/content"
 import Head from "next/head"
 
 const App = ({Component, pageProps}: AppProps) => {
@@ -13,7 +13,7 @@ const App = ({Component, pageProps}: AppProps) => {
         attribute="class"
     >
         <Head>
-            <meta property="og:title" content="Henri Huuskonen - Software Engineer"/>
+            <meta property="og:title" content={PAGE_TITLE}/>
             <meta
                 property="og:description"
                 content={META_DESCRIPTION}
